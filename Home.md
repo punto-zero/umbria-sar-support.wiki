@@ -44,7 +44,6 @@ I servizi del SAR sono esposti ai seguenti indirizzi:
 >
 > L'ambiente di produzione sarà disponibile dal 30-03-2026.
 
-
 # Errori
 SAR API utilizza codici di risposta HTTP convenzionali per indicare il successo o il fallimento di una richiesta API.
 In generale:
