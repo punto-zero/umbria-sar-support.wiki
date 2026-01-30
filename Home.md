@@ -3,7 +3,7 @@ Questa documentazione fornisce informazioni dettagliate su come interagire con l
 Le API replicano i servizi del SAC sono tutte esposte come metodi HTTP POST e supportano sia il formato JSON che XML.
 
 # Autenticazione
-Le API SAR usano il medesimo metodo di autenticazione definito dalle specifiche nazionali [FSE2.0](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#23-note-su-autenticazione-e-token-jwt) che sono utilizzate anche per [FSE2.0 di Regione Umbria](https://github.com/punto-zero/umbria-fse-support/wiki).
+Le API SAR usano il medesimo metodo di autenticazione definito dalle specifiche nazionali [FSE 2.0](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#23-note-su-autenticazione-e-token-jwt) che sono utilizzate anche per [FSE 2.0 di Regione Umbria](https://github.com/punto-zero/umbria-fse-support/wiki).
 
 Ogni client quindi dovrà essere in possesso di 2 certificati X.509:
 
