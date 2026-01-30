@@ -8,3 +8,23 @@ Consente al medico di richiedere un nuovo lotto NRE
 
 # Base URL
 Consente al medico di richiedere un nuovo lotto NRE
+
+
+# Errori
+SAR API utilizza codici di risposta HTTP convenzionali per indicare il successo o il fallimento di una richiesta API.
+In generale:
+* I codici nell'intervallo `2xx` indicano il successo.
+* I codici nell'intervallo `4xx` indicano un errore il cui motivo è indicato dalle informazioni fornite (ad esempio, un parametro obbligatorio è stato omesso, ecc.).
+* I codici nell'intervallo `5xx` indicano un errore con i server FSE. (Non dovrebbero accadere)
+
+La struttura ritornata segue lo standard RFC 7807 Problem Detail
+```json
+{
+    "type":"mw/validation-error",
+    "title":"InvalidRequestContent",
+    "status":400,
+    "detail":"Request content not conform to API specification"
+}
+``` 
+
+N.B. nel caso di errore applicativo lato SAC, come già fatto dal SAC, la risposta sarà di tipo `2xx` con dettaglio dell'errore nel body della response.
