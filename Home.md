@@ -1,7 +1,21 @@
 Welcome to the umbria-sar-support wiki!
 
 # Autenticazione
-Consente al medico di richiedere un nuovo lotto NRE
+Le API SAR usano il medesimo metodo di autenticazione definito dalle specifiche nazionali [FSE2.0](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#23-note-su-autenticazione-e-token-jwt) che sono utilizzate anche per [FSE2.0 di Regione Umbria](https://github.com/punto-zero/umbria-fse-support/wiki).
+
+Ogni client quindi dovrà essere in possesso di 2 certificati X.509:
+
+1. **autenticazione** - Certificato client utilizzato per MTLS
+2. **firma** - Certificato utilizzato per la firma dei 2 token presenti in header
+
+## Token JWT
+Per la loro struttura e definizione rimandiamo alle [specifiche nazionali](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#131-campi-contenuti-nei-jwt).
+
+### Auth
+JWT presente nell'header `Authorization` con informazioni dell'utente che sta eseguendo la richiesta.
+
+### Signature
+JWT presente nell'header `FSE-JWT-Signature` con informazioni a corredo della richiesta.
 
 # Richiesta certificati
 Per l'ambiente di test devono essere utilizzati i certificati disponibili al seguente link:
