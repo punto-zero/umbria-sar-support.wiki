@@ -99,6 +99,7 @@ Il software di cartella clinica, prima di procedere alla richiesta di dematerial
 Le informazioni indicate devono essere inserite nel campo **testata2** con il seguente formalismo: 
 SMARTCUP=SI;TEL=numero_telefono_assistito;EMAIL=email_assistito;NOTECUP=note_per_erogatore;
 la stringa deve sempre terminare con il segno di punto e virgola “;” e deve avere una lunghezza massima di 256 caratteri (comprensivi di eventuali encoding XML necessari).
+
 **Esempi:** 
 * SMARTCUP=SI;TEL=3331234567;EMAIL=utente@dominio.com;NOTECUP=assistito non deambulante;
 * SMARTCUP=SI;TEL=3331234567;EMAIL=utente@dominio.com;NOTECUP=prenotare Ospedale di Assisi;
@@ -191,10 +192,45 @@ FSE-JWT-Signature: {{signature-token}}
 ```
 
 # Invio prescritto DPCM
-Consente al medico di richiedere un nuovo lotto NRE
+Consente al medico di inviare i dati di una ricetta rossa prescritta.
 
 ```
 POST /v1/servizi-prescrittore/dpcmm-invio-prescritto
+```
+
+Il servizio è identico al servizio di prescrizione delle ricette dematerializzate a meno dell'endpoint e dell'impossibilità di attivare il percorso SmartCUP.
+### Esempio di chiamata con payload JSON
+
+```
+POST {{base-url}}/v1/servizi-prescrittore/dpcm-invio-prescritto
+Content-Type: application/json
+Authorization: Bearer {{auth-token}}
+FSE-JWT-Signature: {{signature-token}}
+
+{
+    "pinCode": "",
+    "cfMedico1": "PROVAX00X00X000Y",
+    "codRegione": "100",
+    "codASLAo": "201",
+    "codSpecializzazione": "F",
+    "codiceAss": "CRSMRM80A01G478X",
+    "cognNome": "CRASHPROGRAM UMBRIA UOMO",
+    "indirizzo": "VIA ROMA 1 06123 PERUGIA",
+    "tipoPrescrizione": "F",
+    "nonEsente": 1,
+    "dataCompilazione": "2026-01-30 17:39:13",
+    "tipoVisita": "A",
+    "elencoDettagliPrescrizioni": {
+        "dettaglioPrescrizione": [
+            {
+                "codProdPrest": "026089019",
+                "descrProdPrest": "AUGMENTIN 12CPR RIV875MG+125MG",
+                "codGruppoEquival": "CJA",
+                "descrGruppoEquival": "AMOXICILLINA+ACIDO CLAVULANICO 875+125MG 12 UNITA' USO ORALE",
+                "quantita": 2
+            }
+    ]}
+}
 ```
 
 # Annulla prescritto DPCM
@@ -204,12 +240,12 @@ Consente al medico di annullare una ricetta rossa prescritta.
 POST /v1/servizi-prescrittore/dpcm-annulla-prescritto
 ```
 
-Il servizio è identico al servizio di annullamento delle ricette dematerializzate a meno dell'endpoint. 
+Il servizio è identico al servizio di annullamento delle ricette dematerializzate a meno dell'endpoint.
 
 ### Esempio di chiamata con payload JSON
 
 ```
-POST {{base-url}}/v1/servizi-prescrittore/dpcm-visualizza-prescritto
+POST {{base-url}}/v1/servizi-prescrittore/dpcm-annulla-prescritto
 Content-Type: application/json
 Authorization: Bearer {{auth-token}}
 FSE-JWT-Signature: {{signature-token}}
