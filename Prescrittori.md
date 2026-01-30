@@ -282,10 +282,33 @@ FSE-JWT-Signature: {{signature-token}}
 ```
 
 # Sostituzione medico
-Questa API consente al medico di dichiarare in anticipo i periodi di sostituzione. L'utilizzo di questo servizio sarà una prima fase facoltativo e diventerà obbligatorio entro il secondo trimestre 2026.
+Questa API consente al medico di dichiarare in anticipo i periodi di sostituzione.
+
+> [!IMPORTANT]
+> L'utilizzo di questo servizio sarà una prima fase facoltativo e diventerà obbligatorio entro il secondo trimestre 2026.
 
 ```
 POST /v1/servizi-prescrittore/sostituzione-medico
 ```
 
 Per ulteriori informazioni in merito al significato dei singoli campi ed ai valori utilizzabili fare riferimento al paragrafo 3.1 delle [specifiche del servizio SAC disponibile su Sistema TS](https://sistemats1.sanita.finanze.it/portale/documents/20182/33285/Ricetta%20elettronica%20-%20Prescrittore%20-%20Specifiche%20tecniche%20pre-autorizzazione%20sostituzione%20medico.pdf/5fd6b96c-affc-2db6-1ea8-13814da0c929)
+
+### Esempio di chiamata con payload JSON
+
+```
+POST {{base-url}}/v1/servizi-prescrittore/sostituzione-medico
+Content-Type: application/json
+Authorization: Bearer {{auth-token}}
+FSE-JWT-Signature: {{signature-token}}
+
+{
+    "pinCode": "",
+    "cfMedicoTitolare": "PROVAX00X00X000Y",
+    "codRegione": 100,
+    "codASLAo": 201,
+    "codSpecializzazione": "F",
+    "cfMedicoSostituto": "ABCDEF01A01G478J",
+    "dataInizioSostituzione": "20260131",
+    "dataFineSostituzione": "20260228"
+}
+```
