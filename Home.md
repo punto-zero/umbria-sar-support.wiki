@@ -4,7 +4,10 @@ Welcome to the umbria-sar-support wiki!
 Consente al medico di richiedere un nuovo lotto NRE
 
 # Richiesta certificati
-Consente al medico di richiedere un nuovo lotto NRE
+Per l'ambiente di test devono essere utilizzati i certificati disponibili al seguente link:
+* [certificati](https://github.com/punto-zero/umbria-sar-support/tree/main/certificati)
+
+I certificati sono disponibili sia in formato JKS che PFX.
 
 # Base URL
 I servizi del SAR sono esposti ai seguenti indirizzi:
