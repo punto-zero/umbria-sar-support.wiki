@@ -11,7 +11,7 @@ POST /v1/servizi-prescrittore/richiesta-lotto-nre
 Consente al medico di richiedere un nuovo lotto NRE
 
 ```
-POST /v1/servizi-prescrittore/dem-nre-utilizzati?nre=&codLotto=&cfAssistito=
+POST /v1/servizi-prescrittore/dem-nre-utilizzati
 ```
 
 # Invio prescritto DEMA
