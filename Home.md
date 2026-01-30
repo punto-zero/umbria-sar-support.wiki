@@ -7,7 +7,7 @@ Consente al medico di richiedere un nuovo lotto NRE
 Per l'ambiente di test devono essere utilizzati i certificati disponibili al seguente link:
 * [certificati](https://github.com/punto-zero/umbria-sar-support/tree/main/certificati)
 
-I certificati sono disponibili sia in formato JKS che PFX.
+I certificati sono disponibili sia in formato JKS che PFX e per tutti la password è `password`.
 
 # Base URL
 I servizi del SAR sono esposti ai seguenti indirizzi:
