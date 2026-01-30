@@ -27,4 +27,5 @@ La struttura ritornata segue lo standard RFC 7807 Problem Detail
 }
 ``` 
 
-N.B. nel caso di errore applicativo lato SAC, come già fatto dal SAC, la risposta sarà di tipo `2xx` con dettaglio dell'errore nel body della response.
+> [!IMPORTANT]
+> Nel caso di errore applicativo lato SAC, come già fatto dal SAC, la risposta sarà di tipo `2xx` con dettaglio dell'errore nel body della response.
