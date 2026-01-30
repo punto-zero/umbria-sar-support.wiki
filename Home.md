@@ -1,4 +1,6 @@
-Welcome to the umbria-sar-support wiki!
+Questa documentazione fornisce informazioni dettagliate su come interagire con le API SAR Umbria, tra cui autenticazione, endpoint disponibili, formati di richiesta/risposta e gestione degli errori.
+
+Le API replicano i servizi del SAC sono tutte esposte come metodi HTTP POST e supportano sia il formato JSON che XML.
 
 # Autenticazione
 Le API SAR usano il medesimo metodo di autenticazione definito dalle specifiche nazionali [FSE2.0](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#23-note-su-autenticazione-e-token-jwt) che sono utilizzate anche per [FSE2.0 di Regione Umbria](https://github.com/punto-zero/umbria-fse-support/wiki).
@@ -8,6 +10,14 @@ Ogni client quindi dovrà essere in possesso di 2 certificati X.509:
 1. **autenticazione** - Certificato client utilizzato per MTLS
 2. **firma** - Certificato utilizzato per la firma dei 2 token presenti in header
 
+# Richiesta certificati
+Per l'ambiente di test devono essere utilizzati i certificati disponibili al seguente link:
+* [certificati](https://github.com/punto-zero/umbria-sar-support/tree/main/certificati)
+
+I certificati sono disponibili sia in formato JKS che PFX e per tutti la password è `password`.
+
+Le informazioni per la richiesta dei certificati di produzione verranno messe a disposizione a breve.
+
 ## Token JWT
 Per la loro struttura e definizione rimandiamo alle [specifiche nazionali](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#131-campi-contenuti-nei-jwt).
 
@@ -16,12 +26,6 @@ JWT presente nell'header `Authorization` con informazioni dell'utente che sta es
 
 ### Signature
 JWT presente nell'header `FSE-JWT-Signature` con informazioni a corredo della richiesta.
-
-# Richiesta certificati
-Per l'ambiente di test devono essere utilizzati i certificati disponibili al seguente link:
-* [certificati](https://github.com/punto-zero/umbria-sar-support/tree/main/certificati)
-
-I certificati sono disponibili sia in formato JKS che PFX e per tutti la password è `password`.
 
 # Base URL
 I servizi del SAR sono esposti ai seguenti indirizzi:
