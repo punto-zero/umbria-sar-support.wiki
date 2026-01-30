@@ -16,7 +16,8 @@ Per l'ambiente di test devono essere utilizzati i certificati disponibili al seg
 
 I certificati sono disponibili sia in formato JKS che PFX e per tutti la password è `password`.
 
-Le informazioni per la richiesta dei certificati di produzione verranno messe a disposizione a breve.
+> [!IMPORTANT]
+> Le informazioni per la richiesta dei certificati di produzione verranno messe a disposizione a breve.
 
 ## Token JWT
 Per la loro struttura e definizione rimandiamo alle [specifiche nazionali](https://github.com/ministero-salute/it-fse-support/tree/main/doc/integrazione-gateway#131-campi-contenuti-nei-jwt).
