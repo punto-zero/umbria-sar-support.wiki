@@ -78,9 +78,9 @@ Per informazioni in merito alla compilazione della richiesta fare riferimento al
 
 Rispetto al servizio del SAC:
 * è obbligatorio compilare il campo **nre**
-* è possibile indicare nel campo **dispReg (disposizioni regionali)** in quale periodo effettuare la prestazione di controllo prescritta (vedi [Indicazione tempi controlli](https://github.com/punto-zero/umbria-sar-support/wiki/Prescrittori/_edit#indicazione-tempi-controlli))
-* nel campo **testata2** è possibile indicare la richiesta di attivazione del servizio [SmartCUP](https://github.com/punto-zero/umbria-sar-support/wiki/Prescrittori/_edit#smartcup)
-* nel campo **prescrizione2** è possibile indicare l'esito della compilazione della [checklist di appropriatezza prescrittiva](https://github.com/punto-zero/umbria-sar-support/wiki/Prescrittori/_edit#check-list-appropriatezza-prescrittiva)
+* è possibile indicare nel campo **dispReg (disposizioni regionali)** in quale periodo effettuare la prestazione di controllo prescritta (vedi [Indicazione tempi controlli](#indicazione-tempi-controlli))
+* nel campo **testata2** è possibile indicare la richiesta di attivazione del servizio [SmartCUP](#smartcup)
+* nel campo **prescrizione2** è possibile indicare l'esito della compilazione della [checklist di appropriatezza prescrittiva](#check-list-appropriatezza-prescrittiva)
 
 > [!IMPORTANT]
 > E' obbligatorio utilizzare il promemoria restituito dal servizio SAR per la stampa e/o per l'invio all'assistito.
