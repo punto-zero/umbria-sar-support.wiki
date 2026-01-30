@@ -7,7 +7,16 @@ Consente al medico di richiedere un nuovo lotto NRE
 Consente al medico di richiedere un nuovo lotto NRE
 
 # Base URL
-Consente al medico di richiedere un nuovo lotto NRE
+I servizi del SAR sono esposti ai seguenti indirizzi:
+> [!NOTE]
+> **TEST**
+>
+> Base URL: `https://api-salute-test.regione.umbria.it`
+
+> [!NOTE]
+> **PRODUZIONE**
+>
+> Base URL: `https://api-salute.regione.umbria.it`
 
 
 # Errori
