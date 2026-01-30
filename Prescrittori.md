@@ -1,4 +1,4 @@
-MMG e PLS
+Prescrittori
 
 L'integrazione al SAR per gli MMG e PLS prevede l'uso delle seguenti API
 
