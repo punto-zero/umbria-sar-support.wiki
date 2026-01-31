@@ -142,7 +142,7 @@ la stringa deve sempre terminare con il segno di punto e virgola “;” e deve 
 
 ## Check-list appropriatezza prescrittiva
 Questo campo è riservato, al momento, ai soli MMG ed è necessario per verificare la corretta applicazione dei flussi per le prestazioni per le quali Regione Umbria ha definito le schede di appropriatezza prescrittiva.
-Le informazioni necessarie alla compilazione verranno inviate nel campo **prescrizione2** previsto nelle specifiche della ricetta dematerializzata; le istruzioni per compilare il campo sono dettagliate nelle specifiche delle [schede di appropriatezza]().
+Le informazioni necessarie alla compilazione verranno inviate nel campo **prescrizione2** previsto nelle specifiche della ricetta dematerializzata; le istruzioni per compilare il campo sono dettagliate nelle specifiche delle [schede di appropriatezza](https://github.com/punto-zero/umbria-sar-support/tree/main/schede-di-appropriatezza).
 L'indicazione è obbligatoria per la sola prescrizione specialistica e solo per le prestazioni per le quali è stata definita la scheda relativa.
 
 ### Esempio di chiamata con payload JSON
