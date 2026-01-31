@@ -15,6 +15,10 @@ Per i test possono essere utilizzati i seguenti dati:
   * CRSMRM80A01G478X
   * CRSMRD80A41G478S
 
+Nel repository è disponibile la collection Postman con gli esempi delle chiamate:
+* [Collection Postman](https://github.com/punto-zero/umbria-sar-support/blob/main/postman-collections/SAR%20API%20Prescrittore.postman_collection.json)
+Per utilizzare le chiamate è necessario impostare i token di autenticazione e signature nelle corrispondenti variabili della collection ed eseguire almeno una volta la chiamata di Richiesta Lotto NRE.
+
 # Richiesta lotto NRE
 Consente al medico di richiedere un nuovo lotto NRE
 
@@ -27,30 +31,29 @@ Per informazioni in merito alla compilazione della richiesta fare riferimento al
 ### Esempio di chiamata con payload JSON
 
 ```
-POST {{base-url}}/v1/servizi-prescrittore/richiesta-lotto-nre
-Content-Type: application/json
-Authorization: Bearer {{auth-token}}
-FSE-JWT-Signature: {{signature-token}}
-
-{
-  "codRegione": 100,
-  "identificativoLotto": 0,
-  "cfMedico": "PROVAX00X00X000Y"
-}
+curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/richiesta-lotto-nre' \
+--header 'Authorization: Bearer #AUTH-TOKEN#' \
+--header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
+--header 'Content-Type: application/json' \
+--data '{
+  "CodRegione": 100,
+  "IdentificativoLotto": 0,
+  "CFMedico": PROVAX00X00X000Y
+}'
 ```
+
 ### Esempio di chiamata con payload XML
 
 ```
-POST {{base-url}}/v1/servizi-prescrittore/richiesta-lotto-nre
-Content-Type: application/xml
-Authorization: Bearer {{auth-token}}
-FSE-JWT-Signature: {{signature-token}}
-
-<LottoRichiestaNRE namespace="http://lottorichiesta.xsd.nre.mirsac.sanita.finanze.it">
-  <codRegione>100</codRegione>
-  <identificativoLotto>0</identificativoLotto>
-  <cfMedico>PROVAX00X00X000Y</cfMedico>
-</LottoRichiestaNRE>
+curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/richiesta-lotto-nre' \
+--header 'Authorization: Bearer #AUTH-TOKEN#' \
+--header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
+--header 'Content-Type: application/xml' \
+--data '<LottoRichiestaNRE xmlns="http://lottorichiesta.xsd.nre.mirsac.sanita.finanze.it">
+    <CodRegione>100</CodRegione>
+    <IdentificativoLotto>0</IdentificativoLotto>
+    <CFMedico>PROVAX00X00X000Y</CFMedico>
+</LottoRichiestaNRE>'
 ```
 
 # Visualizza NRE utilizzati
@@ -65,19 +68,23 @@ Per informazioni in merito alla compilazione della richiesta fare riferimento al
 ### Esempio di chiamata con payload JSON
 
 ```
-POST {{base-url}}/v1/servizi-prescrittore/richiesta-lotto-nre
-Content-Type: application/json
-Authorization: Bearer {{auth-token}}
-FSE-JWT-Signature: {{signature-token}}
-
-{
+curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/dem-nre-utilizzati' \
+--header 'Authorization: Bearer #AUTH-TOKEN#' \
+--header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
+--header 'Content-Type: application/json' \
+--data '{
   "pinCode": "",
   "codRegione": 100,
   "cfMedico": "PROVAX00X00X000Y",
-  "tipoPrescr": "F",
-  "dataCompilazioneRicettaDal": "2026-01-30 00:00:00",
-  "dataCompilazioneRicettaAl": "2026-01-30 23:59:59"
-}
+  "tipoPrescr": "P",
+  "dataCompilazioneRicettaDal": "2025-07-01 00:00:00",
+  "dataCompilazioneRicettaAl": "2025-07-31 23:59:59"
+}'
+```
+
+### Esempio di chiamata con payload XML
+
+```
 ```
 
 # Invio prescritto DEMA
@@ -125,35 +132,11 @@ L'indicazione è obbligatoria per la sola prescrizione specialistica e solo per 
 ### Esempio di chiamata con payload JSON
 
 ```
-POST {{base-url}}/v1/servizi-prescrittore/dem-invio-prescritto
-Content-Type: application/json
-Authorization: Bearer {{auth-token}}
-FSE-JWT-Signature: {{signature-token}}
+```
 
-{
-    "pinCode": "",
-    "cfMedico1": "PROVAX00X00X000Y",
-    "codRegione": "100",
-    "codASLAo": "201",
-    "codSpecializzazione": "F",
-    "codiceAss": "CRSMRM80A01G478X",
-    "cognNome": "CRASHPROGRAM UMBRIA UOMO",
-    "indirizzo": "VIA ROMA 1 06123 PERUGIA",
-    "tipoPrescrizione": "F",
-    "nonEsente": 1,
-    "dataCompilazione": "2026-01-30 17:39:13",
-    "tipoVisita": "A",
-    "elencoDettagliPrescrizioni": {
-        "dettaglioPrescrizione": [
-            {
-                "codProdPrest": "026089019",
-                "descrProdPrest": "AUGMENTIN 12CPR RIV875MG+125MG",
-                "codGruppoEquival": "CJA",
-                "descrGruppoEquival": "AMOXICILLINA+ACIDO CLAVULANICO 875+125MG 12 UNITA' USO ORALE",
-                "quantita": 2
-            }
-    ]}
-}
+### Esempio di chiamata con payload XML
+
+```
 ```
 
 # Annulla prescritto DEMA
@@ -168,16 +151,11 @@ Per informazioni in merito alla compilazione della richiesta fare riferimento al
 ### Esempio di chiamata con payload JSON
 
 ```
-POST {{base-url}}/v1/servizi-prescrittore/dem-annulla-prescritto
-Content-Type: application/json
-Authorization: Bearer {{auth-token}}
-FSE-JWT-Signature: {{signature-token}}
+```
 
-{
-  "pinCode": "",
-  "cfMedico": "PROVAX00X00X000Y",
-  "nre": "1000A4005535009"
-}
+### Esempio di chiamata con payload XML
+
+```
 ```
 
 # Visualizza prescritto DEMA
@@ -192,16 +170,11 @@ Per informazioni in merito alla compilazione della richiesta fare riferimento al
 ### Esempio di chiamata con payload JSON
 
 ```
-POST {{base-url}}/v1/servizi-prescrittore/dem-visualizza-prescritto
-Content-Type: application/json
-Authorization: Bearer {{auth-token}}
-FSE-JWT-Signature: {{signature-token}}
+```
 
-{
-  "pinCode": "",
-  "cfMedico": "PROVAX00X00X000Y",
-  "nre": "1000A4005535009"
-}
+### Esempio di chiamata con payload XML
+
+```
 ```
 
 # Invio prescritto DPCM
@@ -212,38 +185,15 @@ POST /v1/servizi-prescrittore/dpcmm-invio-prescritto
 ```
 
 Il servizio è identico al servizio di prescrizione delle ricette dematerializzate a meno dell'endpoint e dell'impossibilità di attivare il percorso SmartCUP.
+
 ### Esempio di chiamata con payload JSON
 
 ```
-POST {{base-url}}/v1/servizi-prescrittore/dpcm-invio-prescritto
-Content-Type: application/json
-Authorization: Bearer {{auth-token}}
-FSE-JWT-Signature: {{signature-token}}
+```
 
-{
-    "pinCode": "",
-    "cfMedico1": "PROVAX00X00X000Y",
-    "codRegione": "100",
-    "codASLAo": "201",
-    "codSpecializzazione": "F",
-    "codiceAss": "CRSMRM80A01G478X",
-    "cognNome": "CRASHPROGRAM UMBRIA UOMO",
-    "indirizzo": "VIA ROMA 1 06123 PERUGIA",
-    "tipoPrescrizione": "F",
-    "nonEsente": 1,
-    "dataCompilazione": "2026-01-30 17:39:13",
-    "tipoVisita": "A",
-    "elencoDettagliPrescrizioni": {
-        "dettaglioPrescrizione": [
-            {
-                "codProdPrest": "026089019",
-                "descrProdPrest": "AUGMENTIN 12CPR RIV875MG+125MG",
-                "codGruppoEquival": "CJA",
-                "descrGruppoEquival": "AMOXICILLINA+ACIDO CLAVULANICO 875+125MG 12 UNITA' USO ORALE",
-                "quantita": 2
-            }
-    ]}
-}
+### Esempio di chiamata con payload XML
+
+```
 ```
 
 # Annulla prescritto DPCM
@@ -258,16 +208,11 @@ Il servizio è identico al servizio di annullamento delle ricette dematerializza
 ### Esempio di chiamata con payload JSON
 
 ```
-POST {{base-url}}/v1/servizi-prescrittore/dpcm-annulla-prescritto
-Content-Type: application/json
-Authorization: Bearer {{auth-token}}
-FSE-JWT-Signature: {{signature-token}}
+```
 
-{
-  "pinCode": "",
-  "cfMedico": "PROVAX00X00X000Y",
-  "nre": "1000A4005535009"
-}
+### Esempio di chiamata con payload XML
+
+```
 ```
 
 # Visualizza prescritto DPCM
@@ -282,16 +227,11 @@ Il servizio è identico al servizio di visualizzazione delle ricette demateriali
 ### Esempio di chiamata con payload JSON
 
 ```
-POST {{base-url}}/v1/servizi-prescrittore/dpcm-visualizza-prescritto
-Content-Type: application/json
-Authorization: Bearer {{auth-token}}
-FSE-JWT-Signature: {{signature-token}}
+```
 
-{
-  "pinCode": "",
-  "cfMedico": "PROVAX00X00X000Y",
-  "nre": "1000A4005535009"
-}
+### Esempio di chiamata con payload XML
+
+```
 ```
 
 # Sostituzione medico
@@ -309,19 +249,9 @@ Per ulteriori informazioni in merito al significato dei singoli campi ed ai valo
 ### Esempio di chiamata con payload JSON
 
 ```
-POST {{base-url}}/v1/servizi-prescrittore/sostituzione-medico
-Content-Type: application/json
-Authorization: Bearer {{auth-token}}
-FSE-JWT-Signature: {{signature-token}}
+```
 
-{
-    "pinCode": "",
-    "cfMedicoTitolare": "PROVAX00X00X000Y",
-    "codRegione": 100,
-    "codASLAo": 201,
-    "codSpecializzazione": "F",
-    "cfMedicoSostituto": "ABCDEF01A01G478J",
-    "dataInizioSostituzione": "20260131",
-    "dataFineSostituzione": "20260228"
-}
+### Esempio di chiamata con payload XML
+
+```
 ```
