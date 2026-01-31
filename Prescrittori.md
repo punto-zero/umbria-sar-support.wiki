@@ -38,7 +38,20 @@ FSE-JWT-Signature: {{signature-token}}
   "cfMedico": "PROVAX00X00X000Y"
 }
 ```
+### Esempio di chiamata con payload XML
 
+```
+POST {{base-url}}/v1/servizi-prescrittore/richiesta-lotto-nre
+Content-Type: application/xml
+Authorization: Bearer {{auth-token}}
+FSE-JWT-Signature: {{signature-token}}
+
+<LottoRichiestaNRE namespace="http://lottorichiesta.xsd.nre.mirsac.sanita.finanze.it">
+  <codRegione>100</codRegione>
+  <identificativoLotto>0</identificativoLotto>
+  <cfMedico>PROVAX00X00X000Y</cfMedico>
+</LottoRichiestaNRE>
+```
 
 # Visualizza NRE utilizzati
 Consente al medico di richiedere un nuovo lotto NRE
