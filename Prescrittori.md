@@ -85,6 +85,21 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
 ### Esempio di chiamata con payload XML
 
 ```
+curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/dem-nre-utilizzati' \
+--header 'Authorization: Bearer #AUTH-TOKEN#' \
+--header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
+--header 'Content-Type: application/xml' \
+--data '<InterrogaNreUtilRichiesta xmlns="http://interroganreutilrichiesta.xsd.dem.sanita.finanze.it">
+    <pinCode />
+    <codRegione>100</codRegione>
+    <nre/>
+    <codLotto/>
+    <cfMedico>PROVAX00X00X000Y</cfMedico>
+    <cfAssistito/>
+    <tipoPrescr>P</tipoPrescr>
+    <dataCompilazioneRicettaDal>2025-07-01 00:00:00</dataCompilazioneRicettaDal>
+    <dataCompilazioneRicettaAl>2025-07-31 23:59:59</dataCompilazioneRicettaAl>
+</InterrogaNreUtilRichiesta>'
 ```
 
 # Invio prescritto DEMA
@@ -132,11 +147,99 @@ L'indicazione è obbligatoria per la sola prescrizione specialistica e solo per 
 ### Esempio di chiamata con payload JSON
 
 ```
+curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/dem-invio-prescritto' \
+--header 'Authorization: Bearer #AUTH-TOKEN#' \
+--header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
+--header 'Content-Type: application/json' \
+--data '{
+    "pinCode": "",
+    "cfMedico1": "PROVAX00X00X000Y",
+    "codRegione": "100",
+    "codASLAo": "202",
+    "codSpecializzazione": "F",
+    "testata1": null,
+    "testata2": null,
+    "nre": "1000A4005046004",
+    "codiceAss": "CRSMRM80A01G478X",
+    "cognNome": "CRASH PROGRAM UMBRIA UOMO",
+    "indirizzo": "VIA ROMA 1|06123|PERUGIA|PG",
+    "tipoPrescrizione": "F",
+    "nonEsente": 1,
+    "descrizioneDiagnosi": null,
+    "dataCompilazione": "2026-01-31 14:53:49",
+    "tipoVisita": "A",
+    "provAssistito": null,
+    "aslAssistito": null,
+    "classePriorita": null,
+    "elencoDettagliPrescrizioni": {
+        "dettaglioPrescrizione": [
+            {
+                "codProdPrest": "026089019",
+                "descrProdPrest": "AUGMENTIN 12CPR RIV875MG+125MG",
+                "codGruppoEquival": "CJA",
+                "descrGruppoEquival": "AMOXICILLINA+ACIDO CLAVULANICO 875+125MG 12 UNITA'\'' USO ORALE",
+                "nonSost": null,
+                "motivazNote": null,
+                "codMotivazione": null,
+                "notaProd": null,
+                "quantita": 2,
+                "prescrizione1": null,
+                "prescrizione2": null
+            }
+    ]}
+}'
 ```
 
 ### Esempio di chiamata con payload XML
 
 ```
+curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/dem-invio-prescritto' \
+--header 'Authorization: Bearer #AUTH-TOKEN#' \
+--header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
+--header 'Content-Type: application/xml' \
+--data '<InvioPrescrittoRichiesta xmlns="http://invioprescrittorichiesta.xsd.dem.sanita.finanze.it" xmlns:tip="http://tipodati.xsd.dem.sanita.finanze.it">
+    <pinCode/>
+    <cfMedico1>PROVAX00X00X000Y</cfMedico1>
+    <codRegione>100</codRegione>
+    <codASLAo>202</codASLAo>
+    <codSpecializzazione>F</codSpecializzazione>
+    <testata1/>
+    <nre>1000A4005046004</nre>
+    <tipoRic/>
+    <codiceAss>CRSMRM80A01G478X</codiceAss>
+    <cognNome>CRASH PROGRAM UMBRIA UOMO</cognNome>
+    <indirizzo>VIA ROMA 1|06123|PERUGIA|PG</indirizzo>
+    <tipoPrescrizione>F</tipoPrescrizione>
+    <nonEsente>1</nonEsente>
+    <codDiagnosi/>
+    <dataCompilazione>2026-01-31 14:53:49</dataCompilazione>
+    <tipoVisita>A</tipoVisita>
+    <dispReg/>
+    <provAssistito/>
+    <aslAssistito/>
+    <altro/>
+    <classePriorita/>
+    <statoEstero/>
+    <istituzCompetente/>
+    <numIdentPers/>
+    <numIdentTess/>
+    <ElencoDettagliPrescrizioni>
+        <tip:DettaglioPrescrizione>
+            <tip:codProdPrest>026089019</tip:codProdPrest>
+            <tip:descrProdPrest>AUGMENTIN 12CPR RIV875MG+125MG</tip:descrProdPrest>
+            <tip:codGruppoEquival>CJA</tip:codGruppoEquival>
+            <tip:descrGruppoEquival>AMOXICILLINA+ACIDO CLAVULANICO 875+125MG 12 UNITA'\'' USO ORALE</tip:descrGruppoEquival>
+            <tip:nonSost/>
+            <tip:motivazNote/>
+            <tip:codMotivazione/>
+            <tip:notaProd/>
+            <tip:quantita>1</tip:quantita>
+            <tip:prescrizione1/>
+            <tip:prescrizione2/>
+        </tip:DettaglioPrescrizione>
+    </ElencoDettagliPrescrizioni>
+</InvioPrescrittoRichiesta>
+'
 ```
 
 # Annulla prescritto DEMA
@@ -150,12 +253,30 @@ Per informazioni in merito alla compilazione della richiesta fare riferimento al
 
 ### Esempio di chiamata con payload JSON
 
-```
+```curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/dem-annulla-prescritto' \
+--header 'Authorization: Bearer #AUTH-TOKEN#' \
+--header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
+--header 'Content-Type: application/json' \
+--data '{
+  "pinCode": "",
+  "nre": "1000A4005046004",
+  "cfMedico": "PROVAX00X00X000Y"
+}'
 ```
 
 ### Esempio di chiamata con payload XML
 
 ```
+curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/dem-annulla-prescritto' \
+--header 'Authorization: Bearer #AUTH-TOKEN#' \
+--header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
+--header 'Content-Type: application/xml' \
+--data '<AnnullaPrescrittoRichiesta xmlns="http://annullaprescrittorichiesta.xsd.dem.sanita.finanze.it">
+    <pinCode/>
+    <nre>1000A4005046004</nre>
+    <cfMedico>PROVAX00X00X000Y</cfMedico>
+</AnnullaPrescrittoRichiesta>
+'
 ```
 
 # Visualizza prescritto DEMA
@@ -170,11 +291,30 @@ Per informazioni in merito alla compilazione della richiesta fare riferimento al
 ### Esempio di chiamata con payload JSON
 
 ```
+curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/dem-visualizza-prescritto' \
+--header 'Authorization: Bearer #AUTH-TOKEN#' \
+--header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
+--header 'Content-Type: application/json' \
+--data '{
+  "pinCode": "",
+  "nre": "1000A4005046004",
+  "cfMedico": "PROVAX00X00X000Y"
+}'
 ```
 
 ### Esempio di chiamata con payload XML
 
 ```
+curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/dem-visualizza-prescritto' \
+--header 'Authorization: Bearer #AUTH-TOKEN#' \
+--header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
+--header 'Content-Type: application/xml' \
+--data '<VisualizzaPrescrittoRichiesta xmlns="http://visualizzaprescrittorichiesta.xsd.dem.sanita.finanze.it">
+    <pinCode/>
+    <nre>1000A4005046004</nre>
+    <cfMedico>PROVAX00X00X000Y</cfMedico>
+</VisualizzaPrescrittoRichiesta>
+'
 ```
 
 # Invio prescritto DPCM
@@ -186,15 +326,6 @@ POST /v1/servizi-prescrittore/dpcmm-invio-prescritto
 
 Il servizio è identico al servizio di prescrizione delle ricette dematerializzate a meno dell'endpoint e dell'impossibilità di attivare il percorso SmartCUP.
 
-### Esempio di chiamata con payload JSON
-
-```
-```
-
-### Esempio di chiamata con payload XML
-
-```
-```
 
 # Annulla prescritto DPCM
 Consente al medico di annullare una ricetta rossa prescritta.
@@ -205,16 +336,6 @@ POST /v1/servizi-prescrittore/dpcm-annulla-prescritto
 
 Il servizio è identico al servizio di annullamento delle ricette dematerializzate a meno dell'endpoint.
 
-### Esempio di chiamata con payload JSON
-
-```
-```
-
-### Esempio di chiamata con payload XML
-
-```
-```
-
 # Visualizza prescritto DPCM
 Consente al medico di visualizzare una ricetta rossa prescritta.
 
@@ -223,16 +344,6 @@ POST /v1/servizi-prescrittore/dpcm-visualizza-prescritto
 ```
 
 Il servizio è identico al servizio di visualizzazione delle ricette dematerializzate a meno dell'endpoint. 
-
-### Esempio di chiamata con payload JSON
-
-```
-```
-
-### Esempio di chiamata con payload XML
-
-```
-```
 
 # Sostituzione medico
 Questa API consente al medico di dichiarare in anticipo i periodi di sostituzione.
@@ -249,9 +360,37 @@ Per ulteriori informazioni in merito al significato dei singoli campi ed ai valo
 ### Esempio di chiamata con payload JSON
 
 ```
+curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/sostituzione-medico' \
+--header 'Authorization: Bearer #AUTH-TOKEN#' \
+--header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
+--header 'Content-Type: application/json' \
+--data '{
+    "pinCode": "",
+    "cfMedicoTitolare": "PROVAX00X00X000Y",
+    "codRegione": "100",
+    "codASLAo": "202",
+    "codSpecializzazione": "F",
+    "cfMedicoSostituto": "PROVAX00X00X000Z",
+    "dataInizioSostituzione": "20260301",
+    "dataFineSostituzione": "20260331"
+}'
 ```
 
 ### Esempio di chiamata con payload XML
 
 ```
+curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/sostituzione-medico' \
+--header 'Authorization: Bearer #AUTH-TOKEN#' \
+--header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
+--header 'Content-Type: application/xml' \
+--data '<DichiarazioneSostituzioneMedicoRichiesta xmlns="http://dichiarazionesostituzionemedicorichiesta.xsd.dem.sanita.finanze.it">
+    <pinCode />
+    <cfMedicoTitolare>PROVAX00X00X000Y</cfMedicoTitolare>
+    <codRegione>100</codRegione>
+    <codASLAo>202</codASLAo>
+    <codSpecializzazione>F</codSpecializzazione>
+    <cfMedicoSostituto>PROVAX00X00X000Z</cfMedicoSostituto>
+    <dataInizioSostituzione>20260301</dataInizioSostituzione>
+    <dataFineSostituzione>20260331</dataFineSostituzione>
+</DichiarazioneSostituzioneMedicoRichiesta>'
 ```
