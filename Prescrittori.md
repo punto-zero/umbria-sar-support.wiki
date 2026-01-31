@@ -18,7 +18,10 @@ Per i test possono essere utilizzati i seguenti dati:
 Nel repository è disponibile la collection Postman con gli esempi delle chiamate:
 * [Collection Postman](https://github.com/punto-zero/umbria-sar-support/blob/main/postman-collections/SAR%20API%20Prescrittore.postman_collection.json)
 
-Per utilizzare le chiamate è necessario impostare i token di autenticazione e signature nelle corrispondenti variabili della collection ed eseguire almeno una volta la chiamata di Richiesta Lotto NRE.
+Per eseguire le chiamate da Postman è necessario:
+* importare il certificato di autenticazione in **Settings -> Certificates -> Client certificates**
+* generare i token di autenticazione e signature ed impostare i rispettivi valori nelle variabili **auth-token** e **signature-token** della collection
+* eseguire come prima chiamata **richiesta-lotto-nre** che imposta le variabili della collection relative al lotto NRE da utilizzare per le successive chiamate.
 
 # Richiesta lotto NRE
 Consente al medico di richiedere un nuovo lotto NRE
