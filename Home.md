@@ -137,7 +137,7 @@ Payload:
   "sub": "PROVAX00X00X000Y^^^&2.16.840.1.113883.2.9.4.3.2&ISO"
 }
 ```
-</detail>
+</details>
 
 ### FSE-JWT-Signature
 
@@ -331,7 +331,7 @@ Header:
 Payload:
 
 ```
-</detail>
+</details>
 
 ### Auth
 JWT presente nell'header `Authorization` con informazioni dell'utente che sta eseguendo la richiesta.
