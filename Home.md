@@ -240,7 +240,8 @@ Il token JWT di autenticazione deve essere inviato nell'header HTTP `Authorizati
 		</tr>
 		<tr>
 			<td>person_id</td>
-			<td>Codice identificativo dell’assistito cui si riferisce la richiesta codificato secondo il tipo di dato CX HL7 V2.5</td>
+			<td>Codice identificativo dell’assistito cui si riferisce la richiesta codificato secondo il tipo di dato CX HL7 V2.5.<br/>
+			Per i servizi che non contengono il codice assistito, ad esempio il servizio richiesta lotto NRE, valorizzare con il codice del richiedente.</td>
 			<td>RSSMRA75C03F839K^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
 			<td>Obbligatorio per i servizi che includo il codice assistito</td>
 		</tr>
