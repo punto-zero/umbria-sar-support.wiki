@@ -11,6 +11,8 @@ Per i test possono essere utilizzati i seguenti dati:
   * Codice ASL: 201
   * Codice fiscale: PROVAX00X00X000Y
   * Codice struttura: non valorizzare
+* Medico sostituto di test:
+  * Codice fiscale: PROVAX00X00X000Z
 * Codici fiscali assistiti di test:
   * CRSMRM80A01G478X
   * CRSMRD80A41G478S
@@ -31,6 +33,44 @@ POST /v1/servizi-prescrittore/richiesta-lotto-nre
 ```
 
 Per informazioni in merito alla compilazione della richiesta fare riferimento al paragrafo 4.1 delle [specifiche Sistema TS](https://sistemats1.sanita.finanze.it/portale/documents/20182/81804/20241205_Specifiche%20tecniche%20ricetta%20dematerializzata%20-%20prescrizione/7cfbbd34-e929-d051-d5b2-629232f3d79e).
+
+### Valorizzazione dei custom claims del token FSE-JWT-Signature
+<table>
+	<thead>
+		<tr>
+			<th>CLAIM</th>
+			<th>DESCRIZIONE</th>
+			<th>ESEMPIO</th>
+			<th>VALIDAZIONE</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>person_id</td>
+			<td>Valorizzare con il codice fiscale del medico codificato secondo il tipo di dato CX HL7 V2.5.</td>
+			<td>PROVAX00X00X000Y^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>patient_consent</td>
+			<td>Valorizzare a true</td>
+			<td>true</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>purpose_of_use</td>
+			<td>Contesto operativo della richiesta, valorizzare a SYSADMIN</td>
+			<td>SYSADMIN</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>action_id</td>
+			<td>Valorizzato a CREATE</td>
+			<td>CREATE</td>
+			<td>Obbligatorio</td>
+		</tr>
+	</tbody>
+</table>
 
 ### Esempio di chiamata con payload JSON
 
@@ -68,6 +108,44 @@ POST /v1/servizi-prescrittore/dem-nre-utilizzati
 ```
 
 Per informazioni in merito alla compilazione della richiesta fare riferimento al paragrafo 4.2.4 delle [specifiche Sistema TS](https://sistemats1.sanita.finanze.it/portale/documents/20182/81804/20241205_Specifiche%20tecniche%20ricetta%20dematerializzata%20-%20prescrizione/7cfbbd34-e929-d051-d5b2-629232f3d79e).
+
+### Valorizzazione dei custom claims del token FSE-JWT-Signature
+<table>
+	<thead>
+		<tr>
+			<th>CLAIM</th>
+			<th>DESCRIZIONE</th>
+			<th>ESEMPIO</th>
+			<th>VALIDAZIONE</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>person_id</td>
+			<td>Valorizzare con il codice fiscale del medico codificato secondo il tipo di dato CX HL7 V2.5.</td>
+			<td>PROVAX00X00X000Y^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>patient_consent</td>
+			<td>Valorizzare a true</td>
+			<td>true</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>purpose_of_use</td>
+			<td>Contesto operativo della richiesta, valorizzare a SYSADMIN</td>
+			<td>SYSADMIN</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>action_id</td>
+			<td>Valorizzato a READ</td>
+			<td>READ</td>
+			<td>Obbligatorio</td>
+		</tr>
+	</tbody>
+</table>
 
 ### Esempio di chiamata con payload JSON
 
@@ -147,6 +225,44 @@ la stringa deve sempre terminare con il segno di punto e virgola “;” e deve 
 Questo campo è riservato, al momento, ai soli MMG ed è necessario per verificare la corretta applicazione dei flussi per le prestazioni per le quali Regione Umbria ha definito le schede di appropriatezza prescrittiva.
 Le informazioni necessarie alla compilazione verranno inviate nel campo **prescrizione2** previsto nelle specifiche della ricetta dematerializzata; le istruzioni per compilare il campo sono dettagliate nelle specifiche delle [schede di appropriatezza](https://github.com/punto-zero/umbria-sar-support/tree/main/schede-di-appropriatezza).
 L'indicazione è obbligatoria per la sola prescrizione specialistica e solo per le prestazioni per le quali è stata definita la scheda relativa.
+
+### Valorizzazione dei custom claims del token FSE-JWT-Signature
+<table>
+	<thead>
+		<tr>
+			<th>CLAIM</th>
+			<th>DESCRIZIONE</th>
+			<th>ESEMPIO</th>
+			<th>VALIDAZIONE</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>person_id</td>
+			<td>Valorizzare con il codice identificativo dell'assistito codificato secondo il tipo di dato CX HL7 V2.5.</td>
+			<td>CRSMRM80A01G478X^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>patient_consent</td>
+			<td>Valorizzare a true</td>
+			<td>true</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>purpose_of_use</td>
+			<td>Contesto operativo della richiesta, valorizzare a TREATMENT</td>
+			<td>TREATMENT</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>action_id</td>
+			<td>Valorizzato a CREATE</td>
+			<td>CREATE</td>
+			<td>Obbligatorio</td>
+		</tr>
+	</tbody>
+</table>
 
 ### Esempio di chiamata con payload JSON
 
@@ -255,6 +371,44 @@ POST /v1/servizi-prescrittore/dem-annulla-prescritto
 
 Per informazioni in merito alla compilazione della richiesta fare riferimento al paragrafo 4.2.2 delle [specifiche Sistema TS](https://sistemats1.sanita.finanze.it/portale/documents/20182/81804/20241205_Specifiche%20tecniche%20ricetta%20dematerializzata%20-%20prescrizione/7cfbbd34-e929-d051-d5b2-629232f3d79e).
 
+### Valorizzazione dei custom claims del token FSE-JWT-Signature
+<table>
+	<thead>
+		<tr>
+			<th>CLAIM</th>
+			<th>DESCRIZIONE</th>
+			<th>ESEMPIO</th>
+			<th>VALIDAZIONE</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>person_id</td>
+			<td>Valorizzare con il codice identificativo dell'assistito codificato secondo il tipo di dato CX HL7 V2.5.</td>
+			<td>CRSMRM80A01G478X^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>patient_consent</td>
+			<td>Valorizzare a true</td>
+			<td>true</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>purpose_of_use</td>
+			<td>Contesto operativo della richiesta, valorizzare a UPDATE</td>
+			<td>UPDATE</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>action_id</td>
+			<td>Valorizzato a DELETE</td>
+			<td>DELETE</td>
+			<td>Obbligatorio</td>
+		</tr>
+	</tbody>
+</table>
+
 ### Esempio di chiamata con payload JSON
 
 ```curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescrittore/dem-annulla-prescritto' \
@@ -291,6 +445,44 @@ POST /v1/servizi-prescrittore/dem-visualizza-prescritto
 ```
 
 Per informazioni in merito alla compilazione della richiesta fare riferimento al paragrafo 4.2.3 delle [specifiche Sistema TS](https://sistemats1.sanita.finanze.it/portale/documents/20182/81804/20241205_Specifiche%20tecniche%20ricetta%20dematerializzata%20-%20prescrizione/7cfbbd34-e929-d051-d5b2-629232f3d79e).
+
+### Valorizzazione dei custom claims del token FSE-JWT-Signature
+<table>
+	<thead>
+		<tr>
+			<th>CLAIM</th>
+			<th>DESCRIZIONE</th>
+			<th>ESEMPIO</th>
+			<th>VALIDAZIONE</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>person_id</td>
+			<td>Valorizzare con il codice identificativo dell'assistito codificato secondo il tipo di dato CX HL7 V2.5.</td>
+			<td>CRSMRM80A01G478X^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>patient_consent</td>
+			<td>Valorizzare a true</td>
+			<td>true</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>purpose_of_use</td>
+			<td>Contesto operativo della richiesta, valorizzare a TREATMENT</td>
+			<td>TREATMENT</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>action_id</td>
+			<td>Valorizzato a READ</td>
+			<td>READ</td>
+			<td>Obbligatorio</td>
+		</tr>
+	</tbody>
+</table>
 
 ### Esempio di chiamata con payload JSON
 
@@ -360,6 +552,44 @@ POST /v1/servizi-prescrittore/sostituzione-medico
 ```
 
 Per ulteriori informazioni in merito al significato dei singoli campi ed ai valori utilizzabili fare riferimento al paragrafo 3.1 delle [specifiche del servizio SAC disponibile su Sistema TS](https://sistemats1.sanita.finanze.it/portale/documents/20182/33285/Ricetta%20elettronica%20-%20Prescrittore%20-%20Specifiche%20tecniche%20pre-autorizzazione%20sostituzione%20medico.pdf/5fd6b96c-affc-2db6-1ea8-13814da0c929)
+
+### Valorizzazione dei custom claims del token FSE-JWT-Signature
+<table>
+	<thead>
+		<tr>
+			<th>CLAIM</th>
+			<th>DESCRIZIONE</th>
+			<th>ESEMPIO</th>
+			<th>VALIDAZIONE</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>person_id</td>
+			<td>Valorizzare con il codice fiscale del medico sostituto secondo il tipo di dato CX HL7 V2.5.</td>
+			<td>PROVAX00X00X000Z^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>patient_consent</td>
+			<td>Valorizzare a true</td>
+			<td>true</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>purpose_of_use</td>
+			<td>Contesto operativo della richiesta, valorizzare a SYSADMIN</td>
+			<td>SYSADMIN</td>
+			<td>Obbligatorio</td>
+		</tr>
+		<tr>
+			<td>action_id</td>
+			<td>Valorizzato a CREATE</td>
+			<td>CREATE</td>
+			<td>Obbligatorio</td>
+		</tr>
+	</tbody>
+</table>
 
 ### Esempio di chiamata con payload JSON
 
