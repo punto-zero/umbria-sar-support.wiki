@@ -140,6 +140,7 @@ Payload:
 </details>
 
 ### FSE-JWT-Signature
+Il token JWT di firma deve essere inviato nell'header HTTP `FSE-JWT-Signature` e deve essere strutturato con informazioni dell'utente che sta eseguendo la richiesta e con l'aggiunta di informazioni relative alla richiesta che si sta inviando.
 
 <table>
 	<thead>
