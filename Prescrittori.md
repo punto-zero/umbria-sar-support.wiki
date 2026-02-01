@@ -275,7 +275,7 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
     "pinCode": "",
     "cfMedico1": "PROVAX00X00X000Y",
     "codRegione": "100",
-    "codASLAo": "202",
+    "codASLAo": "201",
     "codSpecializzazione": "F",
     "testata1": null,
     "testata2": null,
@@ -321,7 +321,7 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
     <pinCode/>
     <cfMedico1>PROVAX00X00X000Y</cfMedico1>
     <codRegione>100</codRegione>
-    <codASLAo>202</codASLAo>
+    <codASLAo>201</codASLAo>
     <codSpecializzazione>F</codSpecializzazione>
     <testata1/>
     <nre>1000A4005046004</nre>
@@ -602,7 +602,7 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
     "pinCode": "",
     "cfMedicoTitolare": "PROVAX00X00X000Y",
     "codRegione": "100",
-    "codASLAo": "202",
+    "codASLAo": "201",
     "codSpecializzazione": "F",
     "cfMedicoSostituto": "PROVAX00X00X000Z",
     "dataInizioSostituzione": "20260301",
@@ -621,7 +621,7 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
     <pinCode />
     <cfMedicoTitolare>PROVAX00X00X000Y</cfMedicoTitolare>
     <codRegione>100</codRegione>
-    <codASLAo>202</codASLAo>
+    <codASLAo>201</codASLAo>
     <codSpecializzazione>F</codSpecializzazione>
     <cfMedicoSostituto>PROVAX00X00X000Z</cfMedicoSostituto>
     <dataInizioSostituzione>20260301</dataInizioSostituzione>
