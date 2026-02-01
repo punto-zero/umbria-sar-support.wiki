@@ -7,8 +7,8 @@ Le API SAR usano il medesimo metodo di autenticazione definito dalle specifiche 
 
 Ogni client quindi dovrà essere in possesso di 2 certificati X.509:
 
-1. **autenticazione** - Certificato client utilizzato per MTLS
-2. **firma** - Certificato utilizzato per la firma dei 2 token presenti in header
+1. **autenticazione** - Certificato client utilizzato per l'autenticazione mTLS
+2. **firma** - Certificato utilizzato per la firma dei 2 token da inviare negli headers HTTP
 
 # Richiesta certificati
 Per l'ambiente di test devono essere utilizzati i certificati disponibili al seguente link:
