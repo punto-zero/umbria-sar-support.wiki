@@ -105,7 +105,7 @@ Il token JWT di autenticazione deve essere inviato nell'header HTTP `Authorizati
 		<tr>
 			<td>sub</td>
 			<td>Codice Fiscale dell’utente o partita iva dell'azienda che fa richiesta del servizio di interoperabilità<br/>Formato codifica conforme alle specifiche IHE (ITI TF-3)</td>
-			<td>VRDMRC67T20I257E^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
+			<td>PROVAX00X00X000Y^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
 			<td>Obbligatorio</td>
 		</tr>
 	</tbody>
@@ -192,7 +192,7 @@ Il token JWT di autenticazione deve essere inviato nell'header HTTP `Authorizati
 		<tr>
 			<td>sub</td>
 			<td>Codice Fiscale dell’utente o partita iva dell'azienda che fa richiesta del servizio di interoperabilità<br/>Formato codifica conforme alle specifiche IHE (ITI TF-3)</td>
-			<td>VRDMRC67T20I257E^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
+			<td>PROVAX00X00X000Y^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
 			<td>Obbligatorio</td>
 		</tr>
 		<tr>
@@ -242,7 +242,7 @@ Il token JWT di autenticazione deve essere inviato nell'header HTTP `Authorizati
 			<td>person_id</td>
 			<td>Codice identificativo dell’assistito cui si riferisce la richiesta codificato secondo il tipo di dato CX HL7 V2.5.<br/>
 			Per i servizi che non contengono il codice assistito, ad esempio il servizio richiesta lotto NRE, valorizzare con il codice del richiedente.</td>
-			<td>RSSMRA75C03F839K^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
+			<td>CRSMRM80A01G478X^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
 			<td>Obbligatorio per i servizi che includo il codice assistito</td>
 		</tr>
 		<tr>
