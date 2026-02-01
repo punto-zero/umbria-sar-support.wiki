@@ -81,19 +81,19 @@ Il token JWT di autenticazione deve essere inviato nell'header HTTP `Authorizati
 		<tr>
 			<td>iat</td>
 			<td>Numero intero (timestamp in secondi) che indica il momento in cui il token è stato generato, serve per conoscere l’età di un token</td>
-			<td>1540890704</td>
+			<td>1769933013</td>
 			<td>Obbligatorio</td>
 		</tr>
 		<tr>
 			<td>exp</td>
 			<td>Numero intero (timestamp in secondi) che indica fino a quando il token sarà valido</td>
-			<td>1540918800</td>
+			<td>1772525013</td>
 			<td>Obbligatorio</td>
 		</tr>
 		<tr>
 			<td>jti</td>
 			<td>Identificativo univoco del token, serve per prevenire la generazione accidentale di token uguali</td>
-			<td>1540918800</td>
+			<td>00689da1-b732-4dc8-b3b0-f7acb048efb4</td>
 			<td>Obbligatorio</td>
 		</tr>
 		<tr>
@@ -195,19 +195,19 @@ Il token JWT di firma deve essere inviato nell'header HTTP `FSE-JWT-Signature` e
 		<tr>
 			<td>iat</td>
 			<td>Numero intero (timestamp in secondi) che indica il momento in cui il token è stato generato, serve per conoscere l’età di un token</td>
-			<td>1540890704</td>
+			<td>1769933013</td>
 			<td>Obbligatorio</td>
 		</tr>
 		<tr>
 			<td>exp</td>
 			<td>Numero intero (timestamp in secondi) che indica fino a quando il token sarà valido</td>
-			<td>1540918800</td>
+			<td>1772525013</td>
 			<td>Obbligatorio</td>
 		</tr>
 		<tr>
 			<td>jti</td>
 			<td>Identificativo univoco del token, serve per prevenire la generazione accidentale di token uguali</td>
-			<td>1540918800</td>
+			<td>00689da1-b732-4dc8-b3b0-f7acb048efb4</td>
 			<td>Obbligatorio</td>
 		</tr>
 		<tr>
