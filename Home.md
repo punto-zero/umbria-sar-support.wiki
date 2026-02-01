@@ -104,7 +104,7 @@ Il token JWT di autenticazione deve essere inviato nell'header HTTP `Authorizati
 		</tr>
 		<tr>
 			<td>sub</td>
-			<td>Codice Fiscale dell’utente o partita iva dell'azienda che fa richiesta del servizio di interoperabilità<br/>Formato codifica conforme alle specifiche IHE (ITI TF-3)</td>
+			<td>Codice Fiscale dell’utente o partita iva dell'azienda che fa richiesta del servizio codificato secondo il tipo di dato CX HL7 V2.5.</td>
 			<td>PROVAX00X00X000Y^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
 			<td>Obbligatorio</td>
 		</tr>
