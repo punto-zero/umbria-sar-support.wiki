@@ -194,6 +194,7 @@ POST /v1/servizi-prescrittore/dem-invio-prescritto
 Per informazioni in merito alla compilazione della richiesta fare riferimento al paragrafo 4.2.1 delle [specifiche Sistema TS](https://sistemats1.sanita.finanze.it/portale/documents/20182/81804/20241205_Specifiche%20tecniche%20ricetta%20dematerializzata%20-%20prescrizione/7cfbbd34-e929-d051-d5b2-629232f3d79e).
 
 Rispetto al servizio del SAC:
+* il codice identificativo dell'assistito deve essere inviato in chiaro (non cifrato)
 * è obbligatorio compilare il campo **nre**
 * è possibile indicare nel campo **dispReg (disposizioni regionali)** in quale periodo effettuare la prestazione di controllo prescritta (vedi [Indicazione tempi controlli](#indicazione-tempi-controlli))
 * nel campo **testata2** è possibile indicare la richiesta di attivazione del servizio [SmartCUP](#smartcup)
