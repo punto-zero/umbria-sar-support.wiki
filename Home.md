@@ -333,3 +333,8 @@ La struttura ritornata segue lo standard RFC 7807 Problem Detail
 
 > [!IMPORTANT]
 > Nel caso di errore applicativo lato SAC, come già fatto dal SAC, la risposta sarà di tipo `2xx` con dettaglio dell'errore nel body della response.
+
+# Cataloghi regionali
+Per la compilazione delle prescrizioni e delle erogazioni della specialistica ambulatoriale è necessario utilizzare il nomenclatore tariffario ed il catalogo di specialistica ambulatoriale di Regione Umbria:
+
+[Catalogo specialistica ambulatoriale v9](https://github.com/punto-zero/umbria-fse-support/blob/main/cataloghi/Catalogo_specialistica_Regione_Umbria_v9.xlsx)
