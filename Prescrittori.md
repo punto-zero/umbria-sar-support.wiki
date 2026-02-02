@@ -80,9 +80,9 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
 --header 'FSE-JWT-Signature: #SIGNATURE-TOKEN#' \
 --header 'Content-Type: application/json' \
 --data '{
-  "CodRegione": 100,
-  "IdentificativoLotto": 0,
-  "CFMedico": PROVAX00X00X000Y
+  "CodRegione": "100",
+  "IdentificativoLotto": "0",
+  "CFMedico": "PROVAX00X00X000Y"
 }'
 ```
 
@@ -156,7 +156,7 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
 --header 'Content-Type: application/json' \
 --data '{
   "pinCode": "",
-  "codRegione": 100,
+  "codRegione": "100",
   "cfMedico": "PROVAX00X00X000Y",
   "tipoPrescr": "P",
   "dataCompilazioneRicettaDal": "2025-07-01 00:00:00",
