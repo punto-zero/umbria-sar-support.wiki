@@ -31,7 +31,7 @@ Il token JWT di autenticazione deve essere inviato nell'header HTTP `Authorizati
 <table>
 	<thead>
 		<tr>
-			<th>CAMPO JWT</th>
+			<th>CLAIM</th>
 			<th>DESCRIZIONE</th>
 			<th>ESEMPIO</th>
 			<th>VALIDAZIONE</th>
@@ -145,7 +145,7 @@ Il token JWT di firma deve essere inviato nell'header HTTP `FSE-JWT-Signature` e
 <table>
 	<thead>
 		<tr>
-			<th>CAMPO JWT</th>
+			<th>CLAIM</th>
 			<th>DESCRIZIONE</th>
 			<th>ESEMPIO</th>
 			<th>VALIDAZIONE</th>
@@ -267,16 +267,16 @@ Il token JWT di firma deve essere inviato nell'header HTTP `FSE-JWT-Signature` e
 		</tr>
 		<tr>
 			<td>person_id</td>
-			<td>Codice identificativo dell’assistito cui si riferisce la richiesta codificato secondo il tipo di dato CX HL7 V2.5.<br/>
-			Per i servizi che non contengono il codice assistito, ad esempio il servizio richiesta lotto NRE, valorizzare con il codice del richiedente.</td>
+			<td>Codice identificativo dell'assistito cui si riferisce la richiesta codificato secondo il tipo di dato CX HL7 V2.5.<br/>
+			Per i servizi che non contengono il codice assistito, ad esempio il servizio richiesta lotto NRE, non valorizzare il claim.</td>
 			<td>CRSMRM80A01G478X^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
-			<td>Obbligatorio per i servizi che includo il codice assistito</td>
+			<td>Obbligatorio per i servizi che includono il codice assistito, non previsto negli altri servizi</td>
 		</tr>
 		<tr>
 			<td>patient_consent</td>
-			<td>Indica la presa in carico del paziente, valorizzare fisso a 'true'</td>
+			<td>Indica la presa in carico del paziente ed è obbligatorio per i servizi che prevedono l'invio del codice identificativo dell'assistito; in questo caso va valorizzato a 'true'</td>
 			<td>true</td>
-			<td>Obbligatorio per i servizi che includo il codice assistito</td>
+			<td>Obbligatorio per i servizi che includono il codice assistito, non previsto negli altri servizi</td>
 		</tr>
 		<tr>
 			<td>purpose_of_use</td>
