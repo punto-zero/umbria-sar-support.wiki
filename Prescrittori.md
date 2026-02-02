@@ -47,21 +47,21 @@ Per informazioni in merito alla compilazione della richiesta fare riferimento al
 	<tbody>
 		<tr>
 			<td>person_id</td>
-			<td>Valorizzare con il codice fiscale del medico codificato secondo il tipo di dato CX HL7 V2.5.</td>
-			<td>PROVAX00X00X000Y^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
-			<td>Obbligatorio</td>
+			<td>Non inviare</td>
+			<td></td>
+			<td>Proibito</td>
 		</tr>
 		<tr>
 			<td>patient_consent</td>
-			<td>Valorizzare a true</td>
-			<td>true</td>
-			<td>Obbligatorio</td>
+			<td>Non inviare</td>
+			<td></td>
+			<td>Proibito</td>
 		</tr>
 		<tr>
 			<td>purpose_of_use</td>
-			<td>Contesto operativo della richiesta, valorizzare a SYSADMIN</td>
-			<td>SYSADMIN</td>
-			<td>Obbligatorio</td>
+			<td>Non inviare</td>
+			<td></td>
+			<td>Proibito</td>
 		</tr>
 		<tr>
 			<td>action_id</td>
@@ -122,21 +122,21 @@ Per informazioni in merito alla compilazione della richiesta fare riferimento al
 	<tbody>
 		<tr>
 			<td>person_id</td>
-			<td>Valorizzare con il codice fiscale del medico codificato secondo il tipo di dato CX HL7 V2.5.</td>
-			<td>PROVAX00X00X000Y^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
-			<td>Obbligatorio</td>
+			<td>Non inviare</td>
+			<td></td>
+			<td>Proibito</td>
 		</tr>
 		<tr>
 			<td>patient_consent</td>
-			<td>Valorizzare a true</td>
-			<td>true</td>
-			<td>Obbligatorio</td>
+			<td>Non inviare</td>
+			<td></td>
+			<td>Proibito</td>
 		</tr>
 		<tr>
 			<td>purpose_of_use</td>
-			<td>Contesto operativo della richiesta, valorizzare a SYSADMIN</td>
-			<td>SYSADMIN</td>
-			<td>Obbligatorio</td>
+			<td>Non inviare</td>
+			<td></td>
+			<td>Proibito</td>
 		</tr>
 		<tr>
 			<td>action_id</td>
@@ -567,21 +567,21 @@ Per ulteriori informazioni in merito al significato dei singoli campi ed ai valo
 	<tbody>
 		<tr>
 			<td>person_id</td>
-			<td>Valorizzare con il codice fiscale del medico sostituto secondo il tipo di dato CX HL7 V2.5.</td>
-			<td>PROVAX00X00X000Z^^^&amp;2.16.840.1.113883.2.9.4.3.2&amp;ISO</td>
-			<td>Obbligatorio</td>
+			<td>Non inviare</td>
+			<td></td>
+			<td>Proibito</td>
 		</tr>
 		<tr>
 			<td>patient_consent</td>
-			<td>Valorizzare a true</td>
-			<td>true</td>
-			<td>Obbligatorio</td>
+			<td>Non inviare</td>
+			<td></td>
+			<td>Proibito</td>
 		</tr>
 		<tr>
 			<td>purpose_of_use</td>
-			<td>Contesto operativo della richiesta, valorizzare a SYSADMIN</td>
-			<td>SYSADMIN</td>
-			<td>Obbligatorio</td>
+			<td>Non inviare</td>
+			<td></td>
+			<td>Proibito</td>
 		</tr>
 		<tr>
 			<td>action_id</td>
