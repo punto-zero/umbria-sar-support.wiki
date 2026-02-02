@@ -518,7 +518,7 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
 Consente al medico di inviare i dati di una ricetta rossa prescritta.
 
 ```
-POST /v1/servizi-prescrittore/dpcmm-invio-prescritto
+POST /v1/servizi-prescrittore/dpcm-invio-prescritto
 ```
 
 Il servizio è identico al servizio di prescrizione delle ricette dematerializzate a meno dell'endpoint e dell'impossibilità di attivare il percorso SmartCUP.
