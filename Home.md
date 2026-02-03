@@ -374,8 +374,6 @@ I servizi del SAR sono esposti ai seguenti indirizzi:
 > **TEST**
 >
 > Base URL: `https://api-salute-test.regione.umbria.it/sar`
->
-> L'ambiente di test sarà disponibile dal 16-02-2026.
 
 > [!NOTE]
 > **PRODUZIONE**
