@@ -389,7 +389,7 @@ SAR API utilizza codici di risposta HTTP convenzionali per indicare il successo 
 In generale:
 * I codici nell'intervallo `2xx` indicano il successo.
 * I codici nell'intervallo `4xx` indicano un errore il cui motivo è indicato dalle informazioni fornite (ad esempio, un parametro obbligatorio è stato omesso, ecc.).
-* I codici nell'intervallo `5xx` indicano un errore con i server FSE. (Non dovrebbero accadere)
+* I codici nell'intervallo `5xx` indicano un errore con i server SAC.
 
 La struttura ritornata segue lo standard RFC 7807 Problem Detail
 ```json
