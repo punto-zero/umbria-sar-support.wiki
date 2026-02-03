@@ -52,19 +52,19 @@ Per informazioni in merito alla compilazione della richiesta fare riferimento al
 			<td>person_id</td>
 			<td>Non inviare</td>
 			<td></td>
-			<td>Proibito</td>
+			<td></td>
 		</tr>
 		<tr>
 			<td>patient_consent</td>
 			<td>Non inviare</td>
 			<td></td>
-			<td>Proibito</td>
+			<td></td>
 		</tr>
 		<tr>
 			<td>purpose_of_use</td>
 			<td>Non inviare</td>
 			<td></td>
-			<td>Proibito</td>
+			<td></td>
 		</tr>
 		<tr>
 			<td>action_id</td>
@@ -84,7 +84,7 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
 --header 'Content-Type: application/json' \
 --data '{
   "CodRegione": "100",
-  "IdentificativoLotto": "0",
+  "IdentificativoLotto": "1",
   "CFMedico": "PROVAX00X00X000Y"
 }'
 ```
@@ -98,7 +98,7 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
 --header 'Content-Type: application/xml' \
 --data '<LottoRichiestaNRE xmlns="http://lottorichiesta.xsd.nre.mirsac.sanita.finanze.it">
     <CodRegione>100</CodRegione>
-    <IdentificativoLotto>0</IdentificativoLotto>
+    <IdentificativoLotto>1</IdentificativoLotto>
     <CFMedico>PROVAX00X00X000Y</CFMedico>
 </LottoRichiestaNRE>'
 ```
@@ -127,19 +127,19 @@ Per informazioni in merito alla compilazione della richiesta fare riferimento al
 			<td>person_id</td>
 			<td>Non inviare</td>
 			<td></td>
-			<td>Proibito</td>
+			<td></td>
 		</tr>
 		<tr>
 			<td>patient_consent</td>
 			<td>Non inviare</td>
 			<td></td>
-			<td>Proibito</td>
+			<td></td>
 		</tr>
 		<tr>
 			<td>purpose_of_use</td>
 			<td>Non inviare</td>
 			<td></td>
-			<td>Proibito</td>
+			<td></td>
 		</tr>
 		<tr>
 			<td>action_id</td>
@@ -575,19 +575,19 @@ Per ulteriori informazioni in merito al significato dei singoli campi ed ai valo
 			<td>person_id</td>
 			<td>Non inviare</td>
 			<td></td>
-			<td>Proibito</td>
+			<td></td>
 		</tr>
 		<tr>
 			<td>patient_consent</td>
 			<td>Non inviare</td>
 			<td></td>
-			<td>Proibito</td>
+			<td></td>
 		</tr>
 		<tr>
 			<td>purpose_of_use</td>
 			<td>Non inviare</td>
 			<td></td>
-			<td>Proibito</td>
+			<td></td>
 		</tr>
 		<tr>
 			<td>action_id</td>
