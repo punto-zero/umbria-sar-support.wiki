@@ -34,6 +34,9 @@ POST /v1/servizi-prescrittore/richiesta-lotto-nre
 
 Per informazioni in merito alla compilazione della richiesta fare riferimento al paragrafo 4.1 delle [specifiche Sistema TS](https://sistemats1.sanita.finanze.it/portale/documents/20182/81804/20241205_Specifiche%20tecniche%20ricetta%20dematerializzata%20-%20prescrizione/7cfbbd34-e929-d051-d5b2-629232f3d79e).
 
+> [!TIP]
+> Si consiglia di richiedere lotti NRE da 1.000 (campo identificativoLotto=1) per MMG e PLS e da 100 (campo identificativoLotto=0) per gli specialisti.
+
 ### Valorizzazione dei custom claims del token FSE-JWT-Signature
 <table>
 	<thead>
@@ -202,6 +205,9 @@ Rispetto al servizio del SAC:
 
 > [!IMPORTANT]
 > E' obbligatorio utilizzare il promemoria restituito dal servizio SAR per la stampa e/o per l'invio all'assistito.
+
+> [!IMPORTANT]
+> Nel caso di errori con HTTP status code 502 (Bad gateway) e 504 (Gateway timeout), non essendo possibile stabilire se il SAC ha accettato la richiesta di dematerializzazione della ricetta, è necessario procedere all'invio di una request di annullamento ricetta dematerializzata con lo stesso NRE ed ad un nuovo invio della ricetta con un diverso NRE.
 
 ## Indicazione tempi controlli
 Nel caso di prescrizioni di prestazioni di specialistica ambulatoriale di controllo il medico prescrittore deve indicare quando devono essere eseguiti. La comunicazione di questa informazione viene effettuata compilando il campo “dispReg” indicando il numero di mesi o il numero giorni seguiti rispettivamente dal suffisso MM o GG (vedi allegato [Indicazione tempo controllo.pdf](https://github.com/punto-zero/umbria-sar-support/blob/main/allegati/Indicazione%20tempo%20controllo.pdf)).
