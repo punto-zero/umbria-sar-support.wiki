@@ -103,7 +103,7 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
 </LottoRichiestaNRE>'
 ```
 
-# Visualizza NRE utilizzati
+# Visualizza NRE utilizzati (servizio facoltativo)
 Consente al medico di richiedere un nuovo lotto NRE
 
 ```
@@ -444,7 +444,7 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
 '
 ```
 
-# Visualizza prescritto DEMA
+# Visualizza prescritto DEMA (servizio facoltativo)
 Consente al medico di visualizzare una ricetta dematerializzata prescritta.
 
 ```
@@ -539,7 +539,7 @@ POST /v1/servizi-prescrittore/dpcm-annulla-prescritto
 
 Il servizio è identico al servizio di annullamento delle ricette dematerializzate a meno dell'endpoint.
 
-# Visualizza prescritto DPCM
+# Visualizza prescritto DPCM (servizio facoltativo)
 Consente al medico di visualizzare una ricetta rossa prescritta.
 
 ```
