@@ -527,7 +527,7 @@ Consente al medico di inviare i dati di una ricetta rossa prescritta.
 POST /v1/servizi-prescrittore/dpcm-invio-prescritto
 ```
 
-Il servizio è identico al servizio di prescrizione delle ricette dematerializzate a meno dell'endpoint e dell'impossibilità di attivare il percorso SmartCUP.
+Il servizio è identico al servizio di prescrizione delle ricette dematerializzate a meno dell'endpoint, dell'impossibilità di attivare il percorso SmartCUP e della response.
 
 
 # Annulla prescritto DPCM
@@ -537,7 +537,7 @@ Consente al medico di annullare una ricetta rossa prescritta.
 POST /v1/servizi-prescrittore/dpcm-annulla-prescritto
 ```
 
-Il servizio è identico al servizio di annullamento delle ricette dematerializzate a meno dell'endpoint.
+Il servizio è identico al servizio di annullamento delle ricette dematerializzate a meno dell'endpoint e della response.
 
 # Visualizza prescritto DPCM (servizio facoltativo)
 Consente al medico di visualizzare una ricetta rossa prescritta.
@@ -546,7 +546,7 @@ Consente al medico di visualizzare una ricetta rossa prescritta.
 POST /v1/servizi-prescrittore/dpcm-visualizza-prescritto
 ```
 
-Il servizio è identico al servizio di visualizzazione delle ricette dematerializzate a meno dell'endpoint. 
+Il servizio è identico al servizio di visualizzazione delle ricette dematerializzate a meno dell'endpoint e della response. 
 
 # Sostituzione medico
 Questa API consente al medico di dichiarare in anticipo i periodi di sostituzione.
