@@ -222,6 +222,7 @@ Il software di cartella clinica, prima di procedere alla richiesta di dematerial
 * Note per l'erogatore
 Le informazioni indicate devono essere inserite nel campo **testata2** con il seguente formalismo: 
 SMARTCUP=SI;TEL=numero_telefono_assistito;EMAIL=email_assistito;NOTECUP=note_per_erogatore;
+
 la stringa deve sempre terminare con il segno di punto e virgola “;” e deve avere una lunghezza massima di 256 caratteri (comprensivi di eventuali encoding XML necessari).
 
 **Esempi:** 
