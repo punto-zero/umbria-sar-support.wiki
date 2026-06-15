@@ -6,11 +6,63 @@ Le specifiche sono disponibili anche nel formato OpenAPI:
 Per tutte le chiamate il payload delle request e delle response è identico a quello del SAC, nomi dei campi inclusi; per ciascun servizio verranno indicati il documento ed i paragrafi di riferimento. Per ciascun servizio verranno indicate le eventuali particolarità presenti nel SAR Umbria.
 
 Per i test possono essere utilizzati i seguenti dati:
-* Medico di test:
-  * Codice regione: 100
-  * Codice ASL: 201
-  * Codice fiscale: PROVAX00X00X000Y
-  * Codice struttura: non valorizzare
+* Medici di test:
+<table>
+	<thead>
+		<tr>
+			<th>cfMedico1</th>
+			<th>codRegione</th>
+			<th>codASLAO</th>
+			<th>codStruttura</th>
+			<th>codSpecializzazione</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>PROVAX00X00X000Y</td>
+			<td>100</td>
+			<td>201</td>
+			<td>100203</td>
+			<td>F</td>
+		</tr>
+		<tr>
+			<td>PROVAX00X00X000Y</td>
+			<td>100</td>
+			<td>201</td>
+			<td>100203</td>
+			<td>P</td>
+		</tr>
+		<tr>
+			<td>PROVAX00X00X000Y</td>
+			<td>100</td>
+			<td>201</td>
+			<td>AFT20302</td>
+			<td>Z</td>
+		</tr>
+		<tr>
+			<td>PROVAX00X00X000Y</td>
+			<td>100</td>
+			<td>201</td>
+			<td>010101</td>
+			<td>H</td>
+		</tr>
+		<tr>
+			<td>PROVAX00X00X000Y</td>
+			<td>100</td>
+			<td>201</td>
+			<td>201010101</td>
+			<td>H</td>
+		</tr>
+		<tr>
+			<td>PROVAX00X00X000Y</td>
+			<td>100</td>
+			<td>901</td>
+			<td></td>
+			<td>H</td>
+		</tr>
+	</tbody>
+</table>
+
 * Medico sostituto di test:
   * Codice fiscale: PROVAX00X00X000Z
 * Codici fiscali assistiti di test:
