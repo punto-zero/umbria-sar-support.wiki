@@ -660,6 +660,7 @@ curl --location 'https://api-salute-test.regione.umbria.it/sar/v1/servizi-prescr
 --header 'Content-Type: application/json' \
 --data '{
     "pinCode": "",
+    "pwd": "PROVAX00X00X000Y",
     "cfMedicoTitolare": "PROVAX00X00X000Y",
     "codRegione": "100",
     "codASLAo": "201",
